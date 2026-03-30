@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liefie ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(rgba(10,10,10,0.6), rgba(10,10,10,0.8)), url('a_digital_photograph_captures_a_close_up_of_vibran.png');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Start button */
+#startButton {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3em;
+  padding: 25px 50px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(45deg, #ff4d6d, #ff1e4d);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(255,77,109,0.7);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#startButton:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 50px rgba(255,77,109,1);
+}
+
+/* Container for all story elements */
+#storyContainer {
+  position: absolute;
+  top:0; left:0; width:100%; height:100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Image container separate from text */
+#imageContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  max-height: 70%;
+  overflow-y: auto;
+  margin-bottom: 20px;
+}
+
+/* Images */
+.storyImage {
+  width: 200px;
+  margin: 15px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+  opacity: 0;
+  transform: scale(0.5) rotate(0deg);
+  transition: transform 0.8s ease, opacity 0.8s ease;
+  cursor: pointer;
+}
+
+.storyImage:hover {
+  transform: scale(1.1) rotate(-3deg);
+  box-shadow: 0 0 40px rgba(255,77,109,0.8);
+}
+
+/* Floating letters for her name */
+.floatingLetter {
+  position: absolute;
+  font-family: 'Dancing Script', cursive;
+  font-size: 3em;
+  color: #ff4d6d;
+  opacity: 0;
+  animation: floatLetter 6s ease forwards;
+}
+
+@keyframes floatLetter {
+  0% { transform: translateY(50vh) scale(0.5); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+/* Text container fixed at bottom */
+#typingMessage {
+  position: absolute;
+  bottom: 40px;
+  width: 90%;
+  max-width: 700px;
+  font-size: 1.5em;
+  line-height: 1.6em;
+  opacity: 0;
+  transition: opacity 1s;
+  background: rgba(0,0,0,0.5);
+  padding: 15px 25px;
+  border-radius: 20px;
+}
+
+/* Hearts and petals */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh) scale(0.5); opacity: 1; }
+  to { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+}
+
+</style>
+</head>
+<body>
+
+<button id="startButton">Liefie❤️</button>
+
+<div id="storyContainer">
+  <div id="imageContainer"></div>
+</div>
+<div id="typingMessage"></div>
+
+<audio id="bgMusic" loop>
+  <source src="your-song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// References
+const startButton = document.getElementById('startButton');
+const storyContainer = document.getElementById('storyContainer');
+const imageContainer = document.getElementById('imageContainer');
+const typingMessage = document.getElementById('typingMessage');
+const bgMusic = document.getElementById('bgMusic');
+
+// Images for the story (replace with your own)
+const storyImages = [
+  {src:'Louise1.jpg', caption:''},
+  {src:'Louise2.jpg', caption:''},
+  {src:'Louise3.jpg', caption:''},
+  {src:'Louise4.jpg', caption:''},
+  {src:'Louise5.jpg', caption:''},
+  {src:'Louise6.jpg', caption:''}
+];
+
+// Special letters for her name
+const letters = ['L','O','U','I','S','E'];
+
+// Messages
+const messages = [
+  "Your smile lights up my world ✨",
+  "Your laugh is my favorite sound 😍",
+  "Every moment with you is magical 💖",
+  "Louise, I love everything about you ❤️"
+];
+
+// Function to spawn floating hearts
+function spawnHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random()*100+'vw';
+  heart.style.fontSize = (Math.random()*25+10)+'px';
+  storyContainer.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+
+// Function to spawn letters
+function spawnLetters() {
+  letters.forEach((letter,i)=>{
+    setTimeout(()=>{
+      const span = document.createElement('div');
+      span.className = 'floatingLetter';
+      span.style.left = Math.random()*80 + 10 + 'vw';
+      span.innerHTML = letter;
+      storyContainer.appendChild(span);
+      setTimeout(()=>span.remove(),6000);
+    }, i*400);
+  });
+}
+
+// Typing effect
+function typeMessage(index=0){
+  if(index >= messages.length) return;
+  typingMessage.style.opacity=1;
+  let text = messages[index];
+  typingMessage.innerHTML = '';
+  let i=0;
+  function type(){
+    if(i<text.length){
+      typingMessage.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type,40);
+    } else {
+      setTimeout(()=> typeMessage(index+1),1000);
+    }
+  }
+  type();
+}
+
+// Start the story
+startButton.addEventListener('click', ()=>{
+  startButton.style.display='none';
+  storyContainer.style.opacity=1;
+  storyContainer.style.pointerEvents='auto';
+  bgMusic.play();
+
+  // Spawn letters and hearts continuously
+  const heartInterval = setInterval(spawnHeart,400);
+  const letterInterval = setInterval(spawnLetters,4000);
+
+  // Show images one by one
+  storyImages.forEach((imgObj,i)=>{
+    setTimeout(()=>{
+      const img = document.createElement('img');
+      img.src = imgObj.src;
+      img.alt = imgObj.caption;
+      img.className='storyImage';
+      imageContainer.appendChild(img);
+      setTimeout(()=>{ img.style.opacity=1; img.style.transform='scale(1) rotate(2deg)'; },100);
+      // Click to make image pop
+      img.addEventListener('click', ()=>{
+        img.style.transform='scale(1.2) rotate(-3deg)';
+        setTimeout(()=>{ img.style.transform='scale(1) rotate(2deg)'; },500);
+      });
+    }, i*1200);
+  });
+
+  // Start typing messages after images start appearing
+  setTimeout(()=>typeMessage(), storyImages.length*1200);
+
+});
+</script>
+
+</body>
+</html>
